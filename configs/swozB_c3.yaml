@@ -1,0 +1,51 @@
+name: swozB_c3
+seed: 0
+data:
+  inference_manifest: manifests/swoz_test.inference.jsonl
+  gold: manifests/swoz_test.gold.jsonl          # read ONLY by scripts/evaluate_run.py
+  split: confB
+  n_dialogs: 87
+  dialog_offset: 263
+asr:
+  model_id: openai/whisper-large-v3
+  revision: 06f233fe06e710322aca913c1bc4249a0d71fce1
+  dtype: float16
+  num_beams: 5
+  nbest: 5
+  max_new_tokens: 128
+  prompt_budget: 96                           # Whisper prompt tokens, identical for C, D, F
+lm:
+  model_id: Qwen/Qwen2.5-7B-Instruct
+  revision: a09a35458c702b33eeacc393d103063234e8bc28
+  device: auto                                 # back/back_score: sharded over visible GPUs (shared-GPU OOM)
+  dtype: bfloat16
+  decoding: greedy
+history:
+  source: frozen_A_1best                      # past user turns = baseline ASR 1-best (fixed once)
+  max_turns: 6                                # same for front-end, F and back-end
+front:
+  keywords: {prompt: front_keywords_v1, max_words: 20, max_new_tokens: 96}
+  structured: {mode: actcond, prompt: front_actcond_v1, known_prompt: front_known_v2,
+               acts: [confirm, deny_or_correct, answer, ask, topic_shift, close],
+               max_acts: 6, max_examples_per_act: 2, max_phrases_per_act: 2,
+               include_known: true, order: round_robin_known, max_new_tokens: 160,
+               filter_unseen_numbers: true}
+back:
+  prompt: back_select_v2
+  mode: select_only                           # v1 free generation copied history turns (smoke_v1)
+  max_new_tokens: 160
+  nbest_dedup: normalized                     # merge candidates identical after normalization
+systems:                                       # ID: [front, back]
+  A: [none, none]
+  B: [none, post]
+  C: [keywords, none]
+  D: [structured, none]
+  E: [structured, post]
+  F: [raw, none]
+  C+post: [keywords, post]
+  F+post: [raw, post]
+ablations: [Dsent, FD]                         # asr_ablate stage
+bias:
+  max_order: 3
+  systems: [Fc, FcRp]
+  lambda: {Fc: 0.0, FcRp: 0.0}

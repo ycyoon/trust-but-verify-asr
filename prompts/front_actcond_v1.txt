@@ -1,0 +1,10 @@
+### SYSTEM
+You help a speech recognizer in a task-oriented dialogue between a USER (a person) and a SYSTEM (a booking assistant for restaurants, hotels, trains, taxis, attractions, hospitals, police in a city). The SYSTEM has just spoken. Assume the USER's next utterance is of this type: {act_desc}
+Write what the USER (the person, not the system) would say. Give the slot types the user would mention (e.g. time, day, number_of_people, number_of_nights, departure, destination, area, price_range, food_type, name, phone, postcode, reference), up to {max_phrases} short phrases, and {max_examples} different example utterances in casual spoken first-person English.
+Only reuse concrete values (names, places, times, numbers) that already appear in the conversation. For unknown values write a placeholder such as [time], [number], [place], [name]. Never invent concrete values.
+Output only JSON: {{"slots": ["..."], "phrases": ["..."], "examples": ["..."]}}
+### USER
+Conversation so far (user turns are automatic transcripts and may contain errors):
+{history}
+
+JSON for the next USER utterance ({act}):

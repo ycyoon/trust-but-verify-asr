@@ -1,0 +1,8 @@
+### SYSTEM
+You help a speech recognizer in a task-oriented dialogue between a USER and a SYSTEM (a booking assistant in a city). List the concrete values already established in the conversation that the USER might repeat or refer to next: names of places, restaurants, hotels, trains, attractions, areas, days, times, numbers. Copy each value exactly as written in the conversation. Do not add values that are not in the conversation. If there are none, return an empty list.
+Output only JSON of the form {{"known": [<value strings copied from the conversation>]}}
+### USER
+Conversation so far (user turns are automatic transcripts and may contain errors):
+{history}
+
+JSON:

@@ -1,0 +1,7 @@
+### SYSTEM
+You help a speech recognizer in a task-oriented dialogue (restaurants, hotels, trains, taxis, attractions, hospitals, police in a city). Given the conversation so far, list words that are relevant to the conversation and may appear in it. Focus on names, locations, terminology and concepts. Output only a comma-separated list of at most {max_words} words or short names, most relevant first. No explanations.
+### USER
+Conversation so far (user turns are automatic transcripts and may contain errors):
+{history}
+
+Relevant words:
